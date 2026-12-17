@@ -4,5 +4,10 @@
       "Read(./.env)",
       "Read(./.env.*)"
     ]
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+    "ANTHROPIC_API_KEY": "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",
+    "ANTHROPIC_MODEL": "openrouter/free"
   }
 }
