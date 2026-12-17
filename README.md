@@ -43,6 +43,22 @@ sh /sdcard/termuxfree/termux_remountscript.sh;source /sdcard/tenv.sh
 source /sdcard/oenv.sh
 ```
 
+### Usar Claude Code con modelos gratuitos de OpenRouter
+
+Este repositorio contiene scripts de Termux; no aloja una plataforma web propia. Para usar OpenRouter, crea tu cuenta y genera una clave API desde [OpenRouter](https://openrouter.ai/settings/keys).
+
+La configuración de `.claude/settings.json` define la URL de OpenRouter (`https://openrouter.ai/api`), el modelo `openrouter/free` y deja `ANTHROPIC_API_KEY` vacío. Las reglas `deny` del archivo impiden que Claude Code lea `.env` y los archivos `.env.*`.
+
+Configura tu clave API localmente en Termux, sin pegarla en GitHub, en el repositorio ni en un asistente:
+
+```sh
+read -rsp "Clave API de OpenRouter: " ANTHROPIC_AUTH_TOKEN
+printf '\n'
+export ANTHROPIC_AUTH_TOKEN
+```
+
+Inicia Claude Code desde esa misma sesión de Termux para que reciba la variable. No guardes la clave en `.claude/settings.json` ni la compartas; si ya la publicaste o enviaste a un chat, revócala y genera otra.
+
 ### 6. after sourcing /sdcard/tenv.sh, you can install packages from the ADB shell like this:
 ```sh
 # Note that all install commands will open the termux app to install packages.  
